@@ -22,6 +22,7 @@ Hasil pemeriksaan VPS `root@173.249.28.105` (`nugrohopramono`) untuk `ceritakita
 ### Repo (commit lokal)
 - `instrumentation.ts`: suppressed patterns dibuang total secara default; debug opt-in lewat `LOG_SUPPRESSED_WARNINGS=1` (tetap lewat `originalStderrWrite`, bukan `process.stderr.write`, agar tidak rekursif). Callback writer dipanggil via `process.nextTick` agar caller tidak menggantung.
 - `.env.local.example`: dokumentasi flag `LOG_SUPPRESSED_WARNINGS`.
+- `.github/workflows/build.yml`: gate wajib `npm ci` → `npm run lint` → `npx tsc --noEmit` di job `build-and-push` sebelum image build/deploy (workflow sebelumnya tidak menjalankan lint/typecheck sama sekali).
 - Plan ini: `docs/plans/2026-12-02-server-action-log-noise-and-backup-hardening.md`.
 
 ### VPS (mutasi terbatas, dengan backup file asli)
@@ -37,9 +38,9 @@ Tidak menambah cron baru — cron harian yang benar sudah ada.
 - [x] Script backup VPS tidak mengandung kredensial hardcode — kredensial dibaca dari `.env.local` via parser `while IFS='=' read`; file backup asli dibatasi `chmod 600`
 - [x] Cron duplikat dinonaktifkan, cron primary tetap aktif — crontab asli disalin ke `/root/ops/crontab.bak-20261202`
 - [x] Backup primary tetap menghasilkan file lokal + B2 setelah perubahan — dijalankan manual 19:32 WIB, `.db.gz` baru ada di `/opt/backups/ceritakita` dan ter-upload ke B2, `integrity_check=ok`, `bookings=138`
-- [x] Verifikasi ringan: uji instrumentation lolos; `bash -n` VPS lolos; **lint/typecheck tidak bisa dijalankan lokal** (`node_modules` tidak terpasang: `next` dan `typescript` tidak tersedia) → diserahkan ke gate CI
+- [x] Verifikasi ringan: uji instrumentation lolos; `bash -n` VPS lolos; **lint/typecheck tidak bisa dijalankan lokal** (`node_modules` tidak terpasang: `next` dan `typescript` tidak tersedia) → gate ditambahkan ke CI dan harus hijau pada SHA yang sama sebelum deploy
 
-Gap: 0
+Gap: 0 (lint/typecheck: gate CI ditambahkan, hasil menunggu pipeline)
 
 ## Catatan verifikasi
 
