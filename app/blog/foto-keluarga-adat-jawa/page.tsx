@@ -9,12 +9,12 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Foto Keluarga Adat Jawa: Panduan Lengkap Harga, Tips, dan Rekomendasi Terbaik",
     description: "Foto keluarga adat Jawa yang worth it dan affordable? Simak tips, harga, dan rekomendasi studio foto Solo terbaik!",
-    url: "https://ceritakitastudio.site/blog/foto-keluarga-adat-jawa",
+    url: "https://ceritakitastudio.my.id/blog/foto-keluarga-adat-jawa",
     siteName: "CeritaKita Studio",
     locale: "id_ID",
     type: "article",
   },
-  alternates: { canonical: "https://ceritakitastudio.site/blog/foto-keluarga-adat-jawa" },
+  alternates: { canonical: "https://ceritakitastudio.my.id/blog/foto-keluarga-adat-jawa" },
 };
 
 const faqData = {

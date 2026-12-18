@@ -12,13 +12,13 @@ export const metadata: Metadata = {
     title: "Fotografer Wonogiri — CeritaKita Studio",
     description:
       "Jasa fotografer profesional dekat Wonogiri mulai Rp150K. Termasuk makeup, kostum adat Jawa, dan editing profesional. Booking sekarang!",
-    url: "https://ceritakitastudio.site/blog/fotografer-wonogiri",
+    url: "https://ceritakitastudio.my.id/blog/fotografer-wonogiri",
     siteName: "CeritaKita Studio",
     locale: "id_ID",
     type: "article",
   },
   alternates: {
-    canonical: "https://ceritakitastudio.site/blog/fotografer-wonogiri",
+    canonical: "https://ceritakitastudio.my.id/blog/fotografer-wonogiri",
   },
 };
 

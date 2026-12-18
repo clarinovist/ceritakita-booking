@@ -12,13 +12,13 @@ export const metadata: Metadata = {
     title: "Studio Foto Sragen — CeritaKita Studio",
     description:
       "Studio foto profesional dekat Sragen mulai Rp150K. Termasuk makeup, kostum adat Jawa, dan editing profesional. Booking sekarang!",
-    url: "https://ceritakitastudio.site/blog/studio-foto-sragen",
+    url: "https://ceritakitastudio.my.id/blog/studio-foto-sragen",
     siteName: "CeritaKita Studio",
     locale: "id_ID",
     type: "article",
   },
   alternates: {
-    canonical: "https://ceritakitastudio.site/blog/studio-foto-sragen",
+    canonical: "https://ceritakitastudio.my.id/blog/studio-foto-sragen",
   },
 };
 

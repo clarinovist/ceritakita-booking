@@ -416,7 +416,7 @@ External Hermes agents can access the database via REST API without Docker acces
 ### Authentication
 ```bash
 curl -H "Authorization: Bearer <AGENT_API_KEY>" \
-  https://ceritakitastudio.site/api/v1/bookings
+  https://ceritakitastudio.my.id/api/v1/bookings
 ```
 API key is stored in `.env.local` as `AGENT_API_KEY`. Read-only by default.
 
@@ -441,15 +441,15 @@ All list endpoints support `?page=N&limit=N` (default: page=1, limit=50, max=100
 ```bash
 # Get active bookings
 curl -H "Authorization: Bearer $AGENT_API_KEY" \
-  "https://ceritakitastudio.site/api/v1/bookings?status=Active"
+  "https://ceritakitastudio.my.id/api/v1/bookings?status=Active"
 
 # Get booking detail
 curl -H "Authorization: Bearer $AGENT_API_KEY" \
-  "https://ceritakitastudio.site/api/v1/bookings/27a91b2d-bd0c-4372-a1fa-271c6854fe6f"
+  "https://ceritakitastudio.my.id/api/v1/bookings/27a91b2d-bd0c-4372-a1fa-271c6854fe6f"
 
 # Get cash position for June 2026
 curl -H "Authorization: Bearer $AGENT_API_KEY" \
-  "https://ceritakitastudio.site/api/v1/cash-position?startDate=2026-06-01&endDate=2026-06-30"
+  "https://ceritakitastudio.my.id/api/v1/cash-position?startDate=2026-06-01&endDate=2026-06-30"
 ```
 
 ## 🤝 Contributing

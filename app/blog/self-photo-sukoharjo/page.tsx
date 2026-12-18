@@ -12,13 +12,13 @@ export const metadata: Metadata = {
     title: "Self Photo Studio Sukoharjo — CeritaKita Studio",
     description:
       "Pengalaman self photo seru di studio profesional. Mulai Rp150K sudah termasuk makeup dan kostum adat Jawa.",
-    url: "https://ceritakitastudio.site/blog/self-photo-sukoharjo",
+    url: "https://ceritakitastudio.my.id/blog/self-photo-sukoharjo",
     siteName: "CeritaKita Studio",
     locale: "id_ID",
     type: "article",
   },
   alternates: {
-    canonical: "https://ceritakitastudio.site/blog/self-photo-sukoharjo",
+    canonical: "https://ceritakitastudio.my.id/blog/self-photo-sukoharjo",
   },
 };
 

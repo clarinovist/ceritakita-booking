@@ -6,8 +6,8 @@ export const metadata: Metadata = {
   title: "Foto Wisuda Solo 2026 — Studio & Outdoor Mulai Rp150K | CeritaKita",
   description: "Foto wisuda di Solo mulai Rp150K. Studio & outdoor, include toga, background, cetak. Booking sekarang di CeritaKita Studio Sukoharjo.",
   keywords: "foto wisuda solo, studio foto wisuda solo, foto wisuda murah solo, paket foto wisuda sukoharjo, foto toga solo",
-  openGraph: { title: "Foto Wisuda Solo 2026 — CeritaKita Studio", description: "Foto wisuda profesional di Solo mulai Rp150K. Studio & outdoor.", url: "https://ceritakitastudio.site/blog/wisuda-solo", siteName: "CeritaKita Studio", locale: "id_ID", type: "article" },
-  alternates: { canonical: "https://ceritakitastudio.site/blog/wisuda-solo" },
+  openGraph: { title: "Foto Wisuda Solo 2026 — CeritaKita Studio", description: "Foto wisuda profesional di Solo mulai Rp150K. Studio & outdoor.", url: "https://ceritakitastudio.my.id/blog/wisuda-solo", siteName: "CeritaKita Studio", locale: "id_ID", type: "article" },
+  alternates: { canonical: "https://ceritakitastudio.my.id/blog/wisuda-solo" },
 };
 
 const faqData = {

@@ -6,8 +6,8 @@ export const metadata: Metadata = {
   title: "Foto Birthday Solo 2026 — Sesi Ulang Tahun Mulai Rp150K | CeritaKita",
   description: "Foto birthday di Solo mulai Rp150K. Sesi foto ulang tahun seru di studio. CeritaKita Studio Sukoharjo.",
   keywords: "foto birthday solo, foto ulang tahun solo, studio foto birthday sukoharjo, foto ultah murah solo",
-  openGraph: { title: "Foto Birthday Solo 2026 — CeritaKita Studio", description: "Foto ulang tahun seru di studio mulai Rp150K.", url: "https://ceritakitastudio.site/blog/birthday-photo-solo", siteName: "CeritaKita Studio", locale: "id_ID", type: "article" },
-  alternates: { canonical: "https://ceritakitastudio.site/blog/birthday-photo-solo" },
+  openGraph: { title: "Foto Birthday Solo 2026 — CeritaKita Studio", description: "Foto ulang tahun seru di studio mulai Rp150K.", url: "https://ceritakitastudio.my.id/blog/birthday-photo-solo", siteName: "CeritaKita Studio", locale: "id_ID", type: "article" },
+  alternates: { canonical: "https://ceritakitastudio.my.id/blog/birthday-photo-solo" },
 };
 
 const faqData = {

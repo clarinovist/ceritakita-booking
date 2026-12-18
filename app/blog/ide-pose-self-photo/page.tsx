@@ -12,13 +12,13 @@ export const metadata: Metadata = {
     title: "20 Ide Pose Self Photo Studio yang Instagramable | CeritaKita Studio",
     description:
       "Kumpulan ide pose self photo studio yang Instagramable untuk solo, couple, keluarga, dan grup.",
-    url: "https://ceritakitastudio.site/blog/ide-pose-self-photo",
+    url: "https://ceritakitastudio.my.id/blog/ide-pose-self-photo",
     siteName: "CeritaKita Studio",
     locale: "id_ID",
     type: "article",
   },
   alternates: {
-    canonical: "https://ceritakitastudio.site/blog/ide-pose-self-photo",
+    canonical: "https://ceritakitastudio.my.id/blog/ide-pose-self-photo",
   },
 };
 

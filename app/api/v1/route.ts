@@ -16,7 +16,7 @@ export async function GET(req: NextRequest) {
     name: 'CeritaKita Agent API',
     version: '1.0.0',
     description: 'Read-only REST API for CeritaKita Studio booking system. All endpoints require Bearer token auth.',
-    base_url: 'https://ceritakitastudio.site/api/v1',
+    base_url: 'https://ceritakitastudio.my.id/api/v1',
     rate_limit: '60 requests per minute',
     endpoints: [
       {

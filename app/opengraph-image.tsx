@@ -33,7 +33,7 @@ export default async function OpenGraphImage() {
           {subtitle}
         </div>
         <div style={{ marginTop: 46, fontSize: 22, opacity: 0.75 }}>
-          ceritakitastudio.site
+          ceritakitastudio.my.id
         </div>
         <div
           style={{

@@ -6,8 +6,8 @@ export const metadata: Metadata = {
   title: "Pas Foto Solo 2026 — Foto Dokumen Mulai Rp40K | CeritaKita Studio",
   description: "Pas foto di Solo mulai Rp40K. Untuk nikah, visa, kerja, ijazah. Proses cepat, hasil profesional. CeritaKita Studio Sukoharjo.",
   keywords: "pas foto solo, pas foto murah solo, foto dokumen sukoharjo, pas foto terdekat, pas foto nikah solo, pas foto visa solo",
-  openGraph: { title: "Pas Foto Solo 2026 — CeritaKita Studio", description: "Pas foto profesional mulai Rp40K untuk semua kebutuhan dokumen.", url: "https://ceritakitastudio.site/blog/pas-foto-solo", siteName: "CeritaKita Studio", locale: "id_ID", type: "article" },
-  alternates: { canonical: "https://ceritakitastudio.site/blog/pas-foto-solo" },
+  openGraph: { title: "Pas Foto Solo 2026 — CeritaKita Studio", description: "Pas foto profesional mulai Rp40K untuk semua kebutuhan dokumen.", url: "https://ceritakitastudio.my.id/blog/pas-foto-solo", siteName: "CeritaKita Studio", locale: "id_ID", type: "article" },
+  alternates: { canonical: "https://ceritakitastudio.my.id/blog/pas-foto-solo" },
 };
 
 const faqData = {

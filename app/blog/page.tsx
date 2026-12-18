@@ -4,7 +4,7 @@ import Link from "next/link";
 export const metadata: Metadata = {
   title: "Blog CeritaKita Studio — Tips Foto, Harga, & Panduan | Solo",
   description: "Artikel seputar fotografi: tips foto, harga prewedding, self photo studio, wisuda, keluarga, dan panduan lengkap untuk sesi foto di Solo & Sukoharjo.",
-  alternates: { canonical: "https://ceritakitastudio.site/blog" },
+  alternates: { canonical: "https://ceritakitastudio.my.id/blog" },
 };
 
 const articles = [

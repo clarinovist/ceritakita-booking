@@ -12,13 +12,13 @@ export const metadata: Metadata = {
     title: "Foto Prewedding Wonogiri — CeritaKita Studio",
     description:
       "Foto prewedding profesional dekat Wonogiri mulai Rp400K. Indoor & outdoor. Termasuk makeup, kostum, dan editing. Booking sekarang!",
-    url: "https://ceritakitastudio.site/blog/foto-prewedding-wonogiri",
+    url: "https://ceritakitastudio.my.id/blog/foto-prewedding-wonogiri",
     siteName: "CeritaKita Studio",
     locale: "id_ID",
     type: "article",
   },
   alternates: {
-    canonical: "https://ceritakitastudio.site/blog/foto-prewedding-wonogiri",
+    canonical: "https://ceritakitastudio.my.id/blog/foto-prewedding-wonogiri",
   },
 };
 

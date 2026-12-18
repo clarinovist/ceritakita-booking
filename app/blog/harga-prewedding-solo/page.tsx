@@ -12,13 +12,13 @@ export const metadata: Metadata = {
     title: "Harga Prewedding Solo 2026 — CeritaKita Studio",
     description:
       "Paket foto prewedding di Solo mulai Rp2 juta. Indoor & outdoor, include makeup, kostum, dan album.",
-    url: "https://ceritakitastudio.site/blog/harga-prewedding-solo",
+    url: "https://ceritakitastudio.my.id/blog/harga-prewedding-solo",
     siteName: "CeritaKita Studio",
     locale: "id_ID",
     type: "article",
   },
   alternates: {
-    canonical: "https://ceritakitastudio.site/blog/harga-prewedding-solo",
+    canonical: "https://ceritakitastudio.my.id/blog/harga-prewedding-solo",
   },
 };
 

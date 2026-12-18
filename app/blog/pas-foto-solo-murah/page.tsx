@@ -6,8 +6,8 @@ export const metadata: Metadata = {
   title: "Pas Foto Solo Murah: Mulai Rp40K | CeritaKita Studio",
   description: "Pas foto murah di Solo mulai Rp40K. Untuk KTP, SIM, visa, ijazah, lamaran kerja. CeritaKita Studio Sukoharjo!",
   keywords: "pas foto solo murah, pas foto murah solo, foto pas solo, pas foto solo, foto dokumen solo, pas foto sukoharjo",
-  openGraph: { title: "Pas Foto Solo Murah: Mulai Rp40K | CeritaKita Studio", description: "Pas foto murah di Solo mulai Rp40K. Untuk KTP, SIM, visa, ijazah, lamaran kerja.", url: "https://ceritakitastudio.site/blog/pas-foto-solo-murah", siteName: "CeritaKita Studio", locale: "id_ID", type: "article" },
-  alternates: { canonical: "https://ceritakitastudio.site/blog/pas-foto-solo-murah" },
+  openGraph: { title: "Pas Foto Solo Murah: Mulai Rp40K | CeritaKita Studio", description: "Pas foto murah di Solo mulai Rp40K. Untuk KTP, SIM, visa, ijazah, lamaran kerja.", url: "https://ceritakitastudio.my.id/blog/pas-foto-solo-murah", siteName: "CeritaKita Studio", locale: "id_ID", type: "article" },
+  alternates: { canonical: "https://ceritakitastudio.my.id/blog/pas-foto-solo-murah" },
 };
 
 const faqData = {

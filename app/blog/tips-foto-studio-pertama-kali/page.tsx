@@ -12,13 +12,13 @@ export const metadata: Metadata = {
     title: "Tips Foto Studio Pertama Kali — CeritaKita Studio",
     description:
       "Baru pertama kali foto studio? Simak tips lengkap persiapan, pose, kostum, dan panduan pemula dari CeritaKita Studio.",
-    url: "https://ceritakitastudio.site/blog/tips-foto-studio-pertama-kali",
+    url: "https://ceritakitastudio.my.id/blog/tips-foto-studio-pertama-kali",
     siteName: "CeritaKita Studio",
     locale: "id_ID",
     type: "article",
   },
   alternates: {
-    canonical: "https://ceritakitastudio.site/blog/tips-foto-studio-pertama-kali",
+    canonical: "https://ceritakitastudio.my.id/blog/tips-foto-studio-pertama-kali",
   },
 };
 

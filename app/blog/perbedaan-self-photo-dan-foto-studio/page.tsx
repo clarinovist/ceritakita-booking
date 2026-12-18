@@ -12,13 +12,13 @@ export const metadata: Metadata = {
     title: "Self Photo vs Foto Studio: Mana yang Lebih Cocok? — CeritaKita Studio",
     description:
       "Bandingkan self photo dan foto studio dari segi harga, pengalaman, dan hasil. Temukan mana yang cocok untuk kebutuhanmu!",
-    url: "https://ceritakitastudio.site/blog/perbedaan-self-photo-dan-foto-studio",
+    url: "https://ceritakitastudio.my.id/blog/perbedaan-self-photo-dan-foto-studio",
     siteName: "CeritaKita Studio",
     locale: "id_ID",
     type: "article",
   },
   alternates: {
-    canonical: "https://ceritakitastudio.site/blog/perbedaan-self-photo-dan-foto-studio",
+    canonical: "https://ceritakitastudio.my.id/blog/perbedaan-self-photo-dan-foto-studio",
   },
 };
 

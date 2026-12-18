@@ -12,13 +12,13 @@ export const metadata: Metadata = {
     title: "Studio Foto Wonogiri: Panduan Lengkap + Harga 2026 | CeritaKita Studio",
     description:
       "Panduan lengkap studio foto terdekat dari Wonogiri. Mulai Rp40K, pelayanan profesional, hasil berkualitas tinggi.",
-    url: "https://ceritakitastudio.site/blog/studio-foto-wonogiri",
+    url: "https://ceritakitastudio.my.id/blog/studio-foto-wonogiri",
     siteName: "CeritaKita Studio",
     locale: "id_ID",
     type: "article",
   },
   alternates: {
-    canonical: "https://ceritakitastudio.site/blog/studio-foto-wonogiri",
+    canonical: "https://ceritakitastudio.my.id/blog/studio-foto-wonogiri",
   },
 };
 

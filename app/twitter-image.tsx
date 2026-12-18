@@ -33,7 +33,7 @@ export default async function TwitterImage() {
           {subtitle}
         </div>
         <div style={{ marginTop: 42, fontSize: 20, opacity: 0.75 }}>
-          ceritakitastudio.site
+          ceritakitastudio.my.id
         </div>
         <div
           style={{

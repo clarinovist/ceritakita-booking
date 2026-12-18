@@ -6,8 +6,8 @@ export const metadata: Metadata = {
   title: "Foto Keluarga Solo 2026 — Studio Profesional Mulai Rp300K | CeritaKita",
   description: "Foto keluarga di Solo mulai Rp300K. Max 6 orang, photographer, cetak 4R & 10R. CeritaKita Studio Sukoharjo.",
   keywords: "foto keluarga solo, studio foto keluarga sukoharjo, foto family murah solo, foto keluarga profesional solo",
-  openGraph: { title: "Foto Keluarga Solo 2026 — CeritaKita Studio", description: "Foto keluarga profesional di Solo mulai Rp300K.", url: "https://ceritakitastudio.site/blog/foto-keluarga-solo", siteName: "CeritaKita Studio", locale: "id_ID", type: "article" },
-  alternates: { canonical: "https://ceritakitastudio.site/blog/foto-keluarga-solo" },
+  openGraph: { title: "Foto Keluarga Solo 2026 — CeritaKita Studio", description: "Foto keluarga profesional di Solo mulai Rp300K.", url: "https://ceritakitastudio.my.id/blog/foto-keluarga-solo", siteName: "CeritaKita Studio", locale: "id_ID", type: "article" },
+  alternates: { canonical: "https://ceritakitastudio.my.id/blog/foto-keluarga-solo" },
 };
 
 const faqData = {

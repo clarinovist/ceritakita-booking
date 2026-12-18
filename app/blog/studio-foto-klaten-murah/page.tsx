@@ -12,13 +12,13 @@ export const metadata: Metadata = {
     title: "Studio Foto Murah Klaten — CeritaKita Studio",
     description:
       "Studio foto murah di dekat Klaten mulai Rp40K. Pas foto, self photo, wisuda, prewedding. Termasuk makeup dan kostum. Booking sekarang!",
-    url: "https://ceritakitastudio.site/blog/studio-foto-klaten-murah",
+    url: "https://ceritakitastudio.my.id/blog/studio-foto-klaten-murah",
     siteName: "CeritaKita Studio",
     locale: "id_ID",
     type: "article",
   },
   alternates: {
-    canonical: "https://ceritakitastudio.site/blog/studio-foto-klaten-murah",
+    canonical: "https://ceritakitastudio.my.id/blog/studio-foto-klaten-murah",
   },
 };
 

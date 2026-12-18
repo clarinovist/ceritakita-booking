@@ -12,13 +12,13 @@ export const metadata: Metadata = {
     title: "Studio Foto Boyolali — CeritaKita Studio",
     description:
       "Studio foto profesional dekat Boyolali mulai Rp150K. Termasuk makeup, kostum adat Jawa, dan editing profesional. Booking sekarang!",
-    url: "https://ceritakitastudio.site/blog/studio-foto-boyolali",
+    url: "https://ceritakitastudio.my.id/blog/studio-foto-boyolali",
     siteName: "CeritaKita Studio",
     locale: "id_ID",
     type: "article",
   },
   alternates: {
-    canonical: "https://ceritakitastudio.site/blog/studio-foto-boyolali",
+    canonical: "https://ceritakitastudio.my.id/blog/studio-foto-boyolali",
   },
 };
 

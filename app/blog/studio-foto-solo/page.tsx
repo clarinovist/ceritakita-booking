@@ -12,13 +12,13 @@ export const metadata: Metadata = {
     title: "Studio Foto Murah Solo 2026 — CeritaKita Studio",
     description:
       "Studio foto profesional di Sukoharjo, dekat Solo. Self photo Rp150K, prewedding, wisuda, family. Booking sekarang!",
-    url: "https://ceritakitastudio.site/blog/studio-foto-solo",
+    url: "https://ceritakitastudio.my.id/blog/studio-foto-solo",
     siteName: "CeritaKita Studio",
     locale: "id_ID",
     type: "article",
   },
   alternates: {
-    canonical: "https://ceritakitastudio.site/blog/studio-foto-solo",
+    canonical: "https://ceritakitastudio.my.id/blog/studio-foto-solo",
   },
 };
 

@@ -15,7 +15,7 @@ import * as path from 'path';
 dotenv.config({ path: path.resolve(process.cwd(), '.env.local') });
 
 const BOT_TOKEN = process.env.TELEGRAM_BOT_TOKEN;
-const SITE_URL = process.env.NEXTAUTH_URL || 'https://ceritakitastudio.site';
+const SITE_URL = process.env.NEXTAUTH_URL || 'https://ceritakitastudio.my.id';
 
 const TELEGRAM_API_BASE = 'https://api.telegram.org';
 const WEBHOOK_PATH = '/api/telegram/webhook';

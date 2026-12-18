@@ -6,8 +6,8 @@ export const metadata: Metadata = {
   title: "Foto Wisuda Solo 2026: Panduan Terbaru + Harga | CeritaKita Studio",
   description: "Foto wisuda di Solo 2026 mulai Rp150K. Tips persiapan, rekomendasi studio, harga lengkap. CeritaKita Studio Sukoharjo!",
   keywords: "foto wisuda solo 2026, foto wisuda solo, wisuda solo 2026, studio foto wisuda solo, foto wisuda murah solo",
-  openGraph: { title: "Foto Wisuda Solo 2026 — CeritaKita Studio", description: "Foto wisuda profesional di Solo 2026 mulai Rp150K. Tips, harga, booking.", url: "https://ceritakitastudio.site/blog/foto-wisuda-solo-2026", siteName: "CeritaKita Studio", locale: "id_ID", type: "article" },
-  alternates: { canonical: "https://ceritakitastudio.site/blog/foto-wisuda-solo-2026" },
+  openGraph: { title: "Foto Wisuda Solo 2026 — CeritaKita Studio", description: "Foto wisuda profesional di Solo 2026 mulai Rp150K. Tips, harga, booking.", url: "https://ceritakitastudio.my.id/blog/foto-wisuda-solo-2026", siteName: "CeritaKita Studio", locale: "id_ID", type: "article" },
+  alternates: { canonical: "https://ceritakitastudio.my.id/blog/foto-wisuda-solo-2026" },
 };
 
 const faqData = {

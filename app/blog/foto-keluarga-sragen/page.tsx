@@ -12,13 +12,13 @@ export const metadata: Metadata = {
     title: "Foto Keluarga Sragen — CeritaKita Studio",
     description:
       "Foto keluarga profesional dekat Sragen mulai Rp300K. Termasuk photographer, cetak 4R & 10R, editing profesional. Booking sekarang!",
-    url: "https://ceritakitastudio.site/blog/foto-keluarga-sragen",
+    url: "https://ceritakitastudio.my.id/blog/foto-keluarga-sragen",
     siteName: "CeritaKita Studio",
     locale: "id_ID",
     type: "article",
   },
   alternates: {
-    canonical: "https://ceritakitastudio.site/blog/foto-keluarga-sragen",
+    canonical: "https://ceritakitastudio.my.id/blog/foto-keluarga-sragen",
   },
 };
 

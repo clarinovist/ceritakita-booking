@@ -6,8 +6,8 @@ export const metadata: Metadata = {
   title: "Foto Profesional untuk CV Kerja: Tips & Harga 2026 | CeritaKita Studio",
   description: "Butuh foto profesional untuk CV? Mulai Rp40K di CeritaKita Studio. Tips pose, background, dan dresscode untuk foto CV.",
   keywords: "foto profesional cv kerja, foto cv, foto untuk lamaran kerja, foto profesional solo, foto linkedin, foto headshot profesional",
-  openGraph: { title: "Foto Profesional untuk CV Kerja — CeritaKita Studio", description: "Tips dan harga foto profesional untuk CV kerja mulai Rp40K di CeritaKita Studio Solo.", url: "https://ceritakitastudio.site/blog/foto-studio-untuk-cv-kerja", siteName: "CeritaKita Studio", locale: "id_ID", type: "article" },
-  alternates: { canonical: "https://ceritakitastudio.site/blog/foto-studio-untuk-cv-kerja" },
+  openGraph: { title: "Foto Profesional untuk CV Kerja — CeritaKita Studio", description: "Tips dan harga foto profesional untuk CV kerja mulai Rp40K di CeritaKita Studio Solo.", url: "https://ceritakitastudio.my.id/blog/foto-studio-untuk-cv-kerja", siteName: "CeritaKita Studio", locale: "id_ID", type: "article" },
+  alternates: { canonical: "https://ceritakitastudio.my.id/blog/foto-studio-untuk-cv-kerja" },
 };
 
 const faqData = {

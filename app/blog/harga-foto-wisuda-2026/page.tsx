@@ -6,8 +6,8 @@ export const metadata: Metadata = {
   title: "Harga Foto Wisuda 2026: Perbandingan Solo Raya | CeritaKita Studio",
   description: "Daftar harga foto wisuda 2026 di Solo, Sukoharjo, Klaten, Wonogiri. Mulai Rp150K.",
   keywords: "harga foto wisuda 2026, harga foto wisuda solo, biaya foto wisuda, foto wisuda murah 2026, paket foto wisuda solo",
-  openGraph: { title: "Harga Foto Wisuda 2026 — Perbandingan Solo Raya", description: "Daftar harga foto wisuda 2026 di Solo Raya. Mulai Rp150K.", url: "https://ceritakitastudio.site/blog/harga-foto-wisuda-2026", siteName: "CeritaKita Studio", locale: "id_ID", type: "article" },
-  alternates: { canonical: "https://ceritakitastudio.site/blog/harga-foto-wisuda-2026" },
+  openGraph: { title: "Harga Foto Wisuda 2026 — Perbandingan Solo Raya", description: "Daftar harga foto wisuda 2026 di Solo Raya. Mulai Rp150K.", url: "https://ceritakitastudio.my.id/blog/harga-foto-wisuda-2026", siteName: "CeritaKita Studio", locale: "id_ID", type: "article" },
+  alternates: { canonical: "https://ceritakitastudio.my.id/blog/harga-foto-wisuda-2026" },
 };
 
 const faqData = {

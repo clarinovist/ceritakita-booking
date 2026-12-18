@@ -12,13 +12,13 @@ export const metadata: Metadata = {
     title: "Studio Foto Karanganyar — CeritaKita Studio",
     description:
       "Studio foto profesional dekat Karanganyar mulai Rp150K. Termasuk makeup, kostum adat Jawa, dan editing profesional. Booking sekarang!",
-    url: "https://ceritakitastudio.site/blog/studio-foto-karanganyar",
+    url: "https://ceritakitastudio.my.id/blog/studio-foto-karanganyar",
     siteName: "CeritaKita Studio",
     locale: "id_ID",
     type: "article",
   },
   alternates: {
-    canonical: "https://ceritakitastudio.site/blog/studio-foto-karanganyar",
+    canonical: "https://ceritakitastudio.my.id/blog/studio-foto-karanganyar",
   },
 };
 

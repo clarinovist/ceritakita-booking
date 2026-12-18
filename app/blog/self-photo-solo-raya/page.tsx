@@ -12,13 +12,13 @@ export const metadata: Metadata = {
     title: "Self Photo Solo Raya — CeritaKita Studio",
     description:
       "Panduan lengkap self photo di Solo Raya. Mulai Rp150K sudah termasuk makeup dan kostum adat Jawa. Melayani Sukoharjo, Klaten, Wonogiri, Sragen, Karanganyar, Boyolali.",
-    url: "https://ceritakitastudio.site/blog/self-photo-solo-raya",
+    url: "https://ceritakitastudio.my.id/blog/self-photo-solo-raya",
     siteName: "CeritaKita Studio",
     locale: "id_ID",
     type: "article",
   },
   alternates: {
-    canonical: "https://ceritakitastudio.site/blog/self-photo-solo-raya",
+    canonical: "https://ceritakitastudio.my.id/blog/self-photo-solo-raya",
   },
 };
 

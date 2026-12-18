@@ -12,13 +12,13 @@ export const metadata: Metadata = {
     title: "Persiapan Foto Prewedding — CeritaKita Studio",
     description:
       "Checklist lengkap persiapan foto prewedding 2026: budget, kostum, makeup, lokasi, props, hingga tips mental preparation. Dari CeritaKita Studio Sukoharjo.",
-    url: "https://ceritakitastudio.site/blog/persiapan-foto-prewedding",
+    url: "https://ceritakitastudio.my.id/blog/persiapan-foto-prewedding",
     siteName: "CeritaKita Studio",
     locale: "id_ID",
     type: "article",
   },
   alternates: {
-    canonical: "https://ceritakitastudio.site/blog/persiapan-foto-prewedding",
+    canonical: "https://ceritakitastudio.my.id/blog/persiapan-foto-prewedding",
   },
 };
 

@@ -16,7 +16,7 @@ services:
       - ./uploads:/app/uploads
     environment:
       - NODE_ENV=production
-      - NEXTAUTH_URL=${NEXTAUTH_URL:-https://ceritakitastudio.site}
+      - NEXTAUTH_URL=${NEXTAUTH_URL:-https://ceritakitastudio.my.id}
 
     env_file:
       - .env.local

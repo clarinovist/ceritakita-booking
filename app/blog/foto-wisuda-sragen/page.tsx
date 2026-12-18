@@ -12,13 +12,13 @@ export const metadata: Metadata = {
     title: "Foto Wisuda Sragen — CeritaKita Studio",
     description:
       "Foto wisuda profesional dekat Sragen mulai Rp150K. Toga, makeup, beberapa background, cetak & file digital. Booking sekarang!",
-    url: "https://ceritakitastudio.site/blog/foto-wisuda-sragen",
+    url: "https://ceritakitastudio.my.id/blog/foto-wisuda-sragen",
     siteName: "CeritaKita Studio",
     locale: "id_ID",
     type: "article",
   },
   alternates: {
-    canonical: "https://ceritakitastudio.site/blog/foto-wisuda-sragen",
+    canonical: "https://ceritakitastudio.my.id/blog/foto-wisuda-sragen",
   },
 };
 
