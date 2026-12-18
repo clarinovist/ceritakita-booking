@@ -169,6 +169,9 @@ Temuan tambahan:
   `https://ceritakitastudio.my.id/api/telegram/webhook` (Telegram tidak mengikuti
   redirect 308 dari domain lama). Cek dulu bahwa token bot yang sama tidak dipakai
   proses lain dengan `getUpdates`, karena `setWebhook` akan mematikan polling.
+  Keputusan pemilik: webhook Telegram tidak dipakai lagi, jadi dibiarkan tidak
+  terdaftar. Route `app/api/telegram/webhook` dan script setup tetap ada di kode
+  (dorman), seperti integrasi Watzap.
 - Zona `.my.id` belum punya TXT `google-site-verification`; verifikasi
   Search Console untuk domain baru masih perlu dilakukan dari akun pemilik.
 - Kedua zona belum punya record `_dmarc` → sudah ditambahkan via API Cloudflare:
