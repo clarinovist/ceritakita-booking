@@ -171,4 +171,9 @@ Temuan tambahan:
   proses lain dengan `getUpdates`, karena `setWebhook` akan mematikan polling.
 - Zona `.my.id` belum punya TXT `google-site-verification`; verifikasi
   Search Console untuk domain baru masih perlu dilakukan dari akun pemilik.
-- Kedua zona belum punya record `_dmarc`.
+- Kedua zona belum punya record `_dmarc` → sudah ditambahkan via API Cloudflare:
+  `v=DMARC1; p=none; adkim=r; aspf=r` (mode monitor, tanpa `rua`). Rollback: hapus
+  record TXT `_dmarc` di masing-masing zona.
+- `ceritakita.studio` (WordPress) tidak dipakai lagi menurut pemilik dan boleh
+  dihapus, tetapi DNS/hosting ada di DataKL (NS `ns1/ns2.datakl.com`), di luar
+  akun Cloudflare. Penghapusan harus lewat panel DataKL.
