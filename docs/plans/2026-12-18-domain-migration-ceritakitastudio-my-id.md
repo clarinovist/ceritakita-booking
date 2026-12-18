@@ -1,7 +1,7 @@
 # Migrasi Domain — ceritakitastudio.site → ceritakitastudio.my.id
 
 Tanggal: 2026-12-18
-Status: Complete — audit lanjutan selesai
+Status: Complete — domain lama pensiun penuh; redirect `.studio` menunggu akses
 
 ## Konteks
 
@@ -129,3 +129,21 @@ Residual gap di luar scope:
 - `certbot certificates` untuk masa berlaku sertifikat.
 - `git diff --stat` + `rg "ceritakitastudio.site"` setelah edit.
 - Lint/typecheck di CI (gate sebelum build), health check deploy CI.
+
+## Update 2026-12-18 — pensiun penuh domain lama
+
+Watzap sudah tidak dilanggan lagi, sehingga pengecualian `/api/*` di domain lama
+tidak diperlukan. Vhost `ceritakitastudio.site` sekarang mengarahkan seluruh
+request ke domain baru:
+
+- halaman, www, dan HTTP → 301 ke domain baru;
+- `/api/*` → 308 ke domain baru agar method/body request tidak berubah;
+- tidak ada lagi path yang diproxy ke aplikasi dari domain lama.
+
+Sertifikat lama tetap diperlukan karena domain lama masih diproxy Cloudflare ke
+origin; `certbot renew --dry-run` untuk kedua lineage tetap sukses. Integrasi
+Watzap di kode dan env masih ada tetapi dorman.
+
+Redirect `ceritakita.studio` (WordPress di DataKL) belum bisa dikerjakan karena
+tidak ada akses wp-admin/cPanel/FTP atau DNS DataKL di mesin ini. Perlu akses
+tersebut (atau pengarahan DNS ke VPS) untuk melanjutkan.
