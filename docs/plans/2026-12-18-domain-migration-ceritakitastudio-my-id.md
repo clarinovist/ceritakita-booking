@@ -27,8 +27,9 @@ Domain lama tertanam di beberapa lapisan:
 - DNS Cloudflare zona `ceritakitastudio.my.id`: record A apex + www, proxied.
 - Vhost nginx domain baru dengan sertifikat Let's Encrypt (apex + www), redirect
   www ke apex.
-- Vhost domain lama: redirect halaman ke domain baru, tetapi endpoint `/api/*`
-  tetap dilayani untuk webhook/integrasi yang URL-nya belum diperbarui.
+- Vhost domain lama: redirect halaman ke domain baru. (Awalnya `/api/*` tetap
+  dilayani untuk webhook/integrasi lama; sejak pensiun penuh, `/api/*` di-redirect
+  308 — lihat bagian "Update 2026-12-18".)
 - Env VPS: `NEXTAUTH_URL`, `NEXT_PUBLIC_SITE_URL` → domain baru.
   `RESEND_FROM_EMAIL` sengaja tidak diubah dulu karena verifikasi domain Resend
   untuk domain baru belum dilakukan.
@@ -68,7 +69,7 @@ Domain lama tertanam di beberapa lapisan:
 - [x] Env VPS memakai domain baru.
 - [x] Kode tidak lagi memakai domain lama untuk URL situs.
 - [x] CI hijau dan image baru ter-deploy.
-- [x] Domain lama redirect ke domain baru; `/api/*` tetap jalan.
+- [x] Domain lama redirect ke domain baru (halaman 301; `/api/*` 308 sejak pensiun penuh).
 - [x] Verifikasi akhir lolos.
 
 Gap: 0
@@ -83,7 +84,8 @@ Gap: 0
 - Domain baru: canonical homepage dan blog, sitemap, robots, dan URL auth
   NextAuth semuanya memakai `https://ceritakitastudio.my.id`.
 - Domain lama: halaman → 301 ke domain baru dengan path + query tetap; www dan
-  HTTP juga redirect; `/api/*` tetap dilayani (health 200).
+  HTTP juga redirect. `/api/*` awalnya tetap dilayani (health 200), lalu diganti
+  308 ke domain baru saat pensiun penuh.
 - `certbot renew --dry-run` berhasil untuk lineage `ceritakitastudio.site` dan
   `ceritakitastudio.my.id`.
 - Script monitoring VPS (`ck-booking-monitor.py`, `smoke-check.sh`) sudah
@@ -147,3 +149,26 @@ Watzap di kode dan env masih ada tetapi dorman.
 Redirect `ceritakita.studio` (WordPress di DataKL) belum bisa dikerjakan karena
 tidak ada akses wp-admin/cPanel/FTP atau DNS DataKL di mesin ini. Perlu akses
 tersebut (atau pengarahan DNS ke VPS) untuk melanjutkan.
+
+## Re-verifikasi 2026-12-18 (siang)
+
+Dicek ulang dari luar (dig/curl/openssl) dan read-only ke VPS:
+
+- DNS `.my.id`: NS Cloudflare, apex + www proxied. HTTPS 200; www dan HTTP → 301
+  ke apex; sertifikat edge berlaku s.d. 2027-03-18.
+- `/api/health` domain baru: healthy, database connected.
+- `.site`: halaman/www/HTTP → 301 (path + query tetap); `/api/health` → 308.
+- Canonical + `og:url` homepage dan blog, sitemap, robots memakai `.my.id`.
+- Record Resend (`send.` MX/SPF, DKIM) di zona `.site` masih ada, jadi email
+  dari `hello@ceritakitastudio.site` tetap terkirim.
+
+Temuan tambahan:
+
+- Webhook bot Telegram tidak terdaftar (`getWebhookInfo` → `url: ""`) saat
+  dicek; tidak terkait redirect migrasi. Bila bot dipakai, daftarkan ke
+  `https://ceritakitastudio.my.id/api/telegram/webhook` (Telegram tidak mengikuti
+  redirect 308 dari domain lama). Cek dulu bahwa token bot yang sama tidak dipakai
+  proses lain dengan `getUpdates`, karena `setWebhook` akan mematikan polling.
+- Zona `.my.id` belum punya TXT `google-site-verification`; verifikasi
+  Search Console untuk domain baru masih perlu dilakukan dari akun pemilik.
+- Kedua zona belum punya record `_dmarc`.
