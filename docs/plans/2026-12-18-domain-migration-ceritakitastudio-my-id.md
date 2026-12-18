@@ -1,7 +1,7 @@
 # Migrasi Domain — ceritakitastudio.site → ceritakitastudio.my.id
 
 Tanggal: 2026-12-18
-Status: In progress — menunggu deploy CI
+Status: Complete
 
 ## Konteks
 
@@ -67,9 +67,34 @@ Domain lama tertanam di beberapa lapisan:
 - [x] HTTPS publik domain baru berfungsi.
 - [x] Env VPS memakai domain baru.
 - [x] Kode tidak lagi memakai domain lama untuk URL situs.
-- [ ] CI hijau dan image baru ter-deploy.
-- [ ] Domain lama redirect ke domain baru; `/api/*` tetap jalan.
-- [ ] Verifikasi akhir lolos.
+- [x] CI hijau dan image baru ter-deploy.
+- [x] Domain lama redirect ke domain baru; `/api/*` tetap jalan.
+- [x] Verifikasi akhir lolos.
+
+Gap: 0
+
+## Hasil verifikasi
+
+- CI run `50204795865` untuk commit `c920cdc`: release-please, lint, typecheck,
+  build/push GHCR, dan deploy VPS semuanya sukses.
+- Container `ceritakita-booking` healthy; `/api/health` melaporkan database
+  connected. Data tetap utuh: bookings 138, leads 791, meta_insights_daily 99,
+  wa_clicks 8550, website_traffic 4598.
+- Domain baru: canonical homepage dan blog, sitemap, robots, dan URL auth
+  NextAuth semuanya memakai `https://ceritakitastudio.my.id`.
+- Domain lama: halaman → 301 ke domain baru dengan path + query tetap; www dan
+  HTTP juga redirect; `/api/*` tetap dilayani (health 200).
+- `certbot renew --dry-run` berhasil untuk lineage `ceritakitastudio.site` dan
+  `ceritakitastudio.my.id`.
+- Script monitoring VPS (`ck-booking-monitor.py`, `smoke-check.sh`) sudah
+  diarahkan ke domain baru.
+
+## Tindak lanjut di luar scope
+
+- Email pengirim masih `hello@ceritakitastudio.site` dan DNS Resend lama tetap
+  dipertahankan sampai domain baru diverifikasi di Resend.
+- Verifikasi properti domain baru di Google Search Console, Meta Business, dan
+  pembaruan URL tujuan iklan dilakukan terpisah.
 
 ## Test scope
 
