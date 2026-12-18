@@ -55,7 +55,7 @@ export default function SettingsManagement() {
 
     // Core Identity (used for Invoice/Notif)
     whatsapp_admin_number: '+62 812 3456 7890',
-    business_email: 'info@ceritakita.studio',
+    business_email: 'adm.ceritakitastudio@gmail.com',
     business_phone: '+62 812 3456 7890',
     business_address: 'Jalan Raya No. 123, Jakarta',
 

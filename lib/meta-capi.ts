@@ -1,6 +1,7 @@
 import 'server-only';
 import crypto from 'crypto';
 import { getSystemSettings } from '@/lib/repositories/settings';
+import { getSiteUrl } from '@/lib/seo/site';
 
 export interface MetaCAPIEvent {
     event_name: 'Contact' | 'Lead' | 'Schedule' | 'Purchase';
@@ -241,6 +242,6 @@ export async function sendWaClickEvent(
             content_category: 'Ad Redirect',
             source: source || 'unknown',
         },
-        event_source_url: `https://ceritakita.studio/api/wa/${source}`,
+        event_source_url: `${getSiteUrl()}/api/wa/${source}`,
     });
 }

@@ -66,7 +66,7 @@ export function Footer() {
                             Get in Touch
                         </h4>
                         <ul className="space-y-3 text-cream-300/70 text-sm">
-                            <li>{footer.email || 'hello@ceritakita.studio'}</li>
+                            <li>{footer.email || 'adm.ceritakitastudio@gmail.com'}</li>
                             <li>{footer.phone || '+62 812 3456 7890'}</li>
                             <li>{footer.address || 'Jakarta, Indonesia'}</li>
                         </ul>

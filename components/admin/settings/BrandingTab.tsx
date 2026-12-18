@@ -24,7 +24,7 @@ export default function BrandingTab({ settings, onChange, onLogoUpload, uploadin
     setSeoPreview({
       title: settings.meta_title || settings.site_name || 'Cerita Kita',
       description: settings.meta_description || 'Professional photography services in Jakarta',
-      url: typeof window !== 'undefined' ? window.location.origin : 'https://ceritakita.studio'
+      url: typeof window !== 'undefined' ? window.location.origin : 'https://ceritakitastudio.my.id'
     });
   }, [settings.meta_title, settings.meta_description, settings.site_name]);
 

@@ -1047,7 +1047,7 @@ function runBaselineSchema(db: Database.Database) {
       { section: 'cta', key: 'secondary_button', value: 'Konsultasi via WhatsApp' },
       // Footer
       { section: 'footer', key: 'tagline', value: 'Studio foto di Sukoharjo untuk self photo, family, wisuda, pas foto, prewedding, dan momen spesial lainnya.' },
-      { section: 'footer', key: 'email', value: 'hello@ceritakitastudio.site' },
+      { section: 'footer', key: 'email', value: 'adm.ceritakitastudio@gmail.com' },
       { section: 'footer', key: 'phone', value: '+62 812 3456 7890' },
       { section: 'footer', key: 'address', value: 'Sukoharjo, Jawa Tengah, Indonesia' },
       { section: 'footer', key: 'whatsapp', value: '6281234567890' },

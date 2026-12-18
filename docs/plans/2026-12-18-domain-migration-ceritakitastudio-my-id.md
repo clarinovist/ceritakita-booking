@@ -1,7 +1,7 @@
 # Migrasi Domain — ceritakitastudio.site → ceritakitastudio.my.id
 
 Tanggal: 2026-12-18
-Status: Complete
+Status: Complete — audit lanjutan selesai
 
 ## Konteks
 
@@ -95,6 +95,30 @@ Gap: 0
   dipertahankan sampai domain baru diverifikasi di Resend.
 - Verifikasi properti domain baru di Google Search Console, Meta Business, dan
   pembaruan URL tujuan iklan dilakukan terpisah.
+
+## Audit lanjutan — referensi domain lain
+
+Setelah deploy awal, audit ulang menemukan referensi domain lama lain:
+`ceritakita.studio` masih hardcode di `event_source_url` Meta CAPI, fallback URL
+preview admin, fallback/default business email, dan seed footer email. Referensi
+ini bukan bagian penggantian `.site`, tetapi berpotensi mengirim atribusi/event
+ke host yang salah dan menampilkan alamat lama.
+
+- [x] `event_source_url` CAPI memakai `getSiteUrl()` (env + fallback domain baru).
+- [x] Fallback URL preview admin diarahkan ke domain baru.
+- [x] Default/fallback email bisnis diselaraskan ke email bisnis aktif (Gmail)
+      agar tidak memakai alamat domain lama yang tidak dipantau.
+- [x] Seed footer email diselaraskan dengan data produksi.
+- [x] Handle Instagram `@ceritakita.studio` sengaja tidak diubah karena merupakan
+      handle sosial, bukan URL situs.
+
+Residual gap di luar scope:
+
+- `RESEND_FROM_EMAIL` masih `hello@ceritakitastudio.site`; verifikasi domain
+  `.my.id` di Resend belum dilakukan karena API key Resend yang tersedia hanya
+  berizin kirim. Perlu key dengan akses domain atau verifikasi via dashboard.
+- `ceritakita.studio` adalah situs WordPress terpisah dengan DNS di luar akun
+  Cloudflare ini dan tidak diubah.
 
 ## Test scope
 
