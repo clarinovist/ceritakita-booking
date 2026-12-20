@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { requireAuth } from '@/lib/auth';
 import { uploadToB2 } from '@/lib/b2-s3-client';
+import { sanitizeFileName } from '@/lib/upload-filename';
 import { randomUUID } from 'crypto';
 import { AppError, logger, createErrorResponse, createValidationError } from '@/lib/logger';
 import { paymentSettingsSchema, validateImageUpload } from '@/lib/validation/api-routes';
@@ -72,7 +73,7 @@ export async function POST(req: NextRequest) {
 
       const bytes = await qrisFile.arrayBuffer();
       const buffer = Buffer.from(bytes);
-      const key = `payment/qris/${randomUUID()}-${qrisFile.name}`;
+      const key = `payment/qris/${randomUUID()}-${sanitizeFileName(qrisFile.name)}`;
       qrisImageUrl = await uploadToB2(buffer, key, qrisFile.type);
     }
 

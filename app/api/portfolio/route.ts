@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { requireAuth } from '@/lib/auth';
 import { uploadToB2 } from '@/lib/b2-s3-client';
+import { sanitizeFileName } from '@/lib/upload-filename';
 import { randomUUID } from 'crypto';
 import {
   getPortfolioImages,
@@ -70,7 +71,7 @@ export async function POST(req: NextRequest) {
     serviceId = validationResult.data.serviceId;
     const bytes = await file!.arrayBuffer();
     const buffer = Buffer.from(bytes);
-    const key = `portfolio/${serviceId}/${randomUUID()}-${file!.name}`;
+    const key = `portfolio/${serviceId}/${randomUUID()}-${sanitizeFileName(file!.name)}`;
     const imageUrl = await uploadToB2(buffer, key, file!.type);
 
     const newId = randomUUID();

@@ -5,31 +5,7 @@ import { randomUUID } from 'crypto';
 import { logger, createErrorResponse, AppError } from '@/lib/logger';
 import { FILE_CONSTRAINTS } from '@/lib/constants';
 import { rateLimiters } from '@/lib/rate-limit';
-
-function sanitizePathSegment(value: string): string {
-  return value
-    .split('/')
-    .map((segment) => segment
-      .toLowerCase()
-      .replace(/\.\./g, '')
-      .replace(/[^a-z0-9_-]/g, '-')
-      .replace(/-{2,}/g, '-')
-      .replace(/^-|-$/g, ''))
-    .filter(Boolean)
-    .join('/');
-}
-
-function sanitizeFileName(fileName: string): string {
-  const extension = fileName.includes('.') ? `.${fileName.split('.').pop()?.toLowerCase() || ''}` : '';
-  const baseName = fileName.replace(/\.[^.]+$/, '');
-  const safeBase = baseName
-    .toLowerCase()
-    .replace(/[^a-z0-9_-]/g, '-')
-    .replace(/-{2,}/g, '-')
-    .replace(/^-|-$/g, '') || 'file';
-
-  return `${safeBase}${extension}`;
-}
+import { sanitizeFileName, sanitizePathSegment } from '@/lib/upload-filename';
 
 /**
  * POST /api/uploads

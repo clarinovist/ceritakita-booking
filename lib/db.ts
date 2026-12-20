@@ -1083,7 +1083,7 @@ function runBaselineSchema(db: Database.Database) {
   const categoryCount = db.prepare('SELECT COUNT(*) as count FROM service_categories').get() as { count: number };
   if (categoryCount.count === 0) {
     const seedCategories = [
-      { name: 'Self Photo', slug: 'self-photo', description: 'Foto sendiri dengan kamera pro, lighting studio, makeup + baju adat Jawa include. Rp150k.', thumbnail_url: '/images/self-photo.png', display_order: 1 },
+      { name: 'Self Photo', slug: 'self-photo', description: 'Foto sendiri dengan kamera pro, lighting studio, makeup + baju adat Jawa include. Rp150k.', thumbnail_url: '/images/studio_interior.png', display_order: 1 },
       { name: 'Family', slug: 'family', description: 'Foto keluarga 6 orang Rp300k. Include photographer + asisten + cetak 4R & 10R + file GDrive.', thumbnail_url: '/images/family.png', display_order: 2 },
       { name: 'Wisuda', slug: 'graduation', description: 'Foto wisuda personal, bareng teman, atau keluarga. Studio atau outdoor.', thumbnail_url: '/images/graduation.png', display_order: 3 },
       { name: 'Prewedding', slug: 'prewedding', description: 'Sesi foto pasangan dengan fotografer, pose direction, dan konsep yang lebih niat.', thumbnail_url: '/images/prewedding.png', display_order: 5 },
@@ -1384,7 +1384,7 @@ function ensureCategoriesExist(db: Database.Database) {
       name: 'Self Photo',
       slug: 'self-photo',
       description: 'Foto sendiri dengan kamera pro, lighting studio, makeup + baju adat Jawa include. Rp150k.',
-      thumbnail_url: '/images/self-photo.png',
+      thumbnail_url: '/images/studio_interior.png',
       display_order: 1,
     },
     {

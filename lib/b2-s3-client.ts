@@ -58,6 +58,8 @@ export async function uploadToB2(file: Buffer, key: string, contentType: string)
   // Upload file
   await s3.send(command);
 
-  // Return public URL
-  return `https://${bucket}.${process.env.B2_ENDPOINT}/${key}`;
+  // Return public URL; encode each key segment so characters like '#' or spaces
+  // in a key cannot truncate or break the URL.
+  const encodedKey = key.split('/').map(encodeURIComponent).join('/');
+  return `https://${bucket}.${process.env.B2_ENDPOINT}/${encodedKey}`;
 }
