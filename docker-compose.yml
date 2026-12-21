@@ -9,7 +9,7 @@ services:
     container_name: ceritakita-booking
     user: "1001:1001"
     ports:
-      - "3001:3000"
+      - "127.0.0.1:3001:3000"
     volumes:
       # Bind mounts for persistent data (synced with host)
       - ./data:/app/data
