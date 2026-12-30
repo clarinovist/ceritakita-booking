@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { requireAuth } from '@/lib/auth';
 import { syncAll } from '@/lib/services/meta-ads-service';
 import { logger, createErrorResponse } from '@/lib/logger';
 
@@ -18,7 +19,10 @@ export interface BackfillResponse {
  * POST /api/meta/backfill
  * Refactored to use new sync service (single request per level with time_increment=1)
  */
-export async function POST(request: NextRequest): Promise<NextResponse<BackfillResponse>> {
+export async function POST(request: NextRequest): Promise<NextResponse> {
+  const authCheck = await requireAuth(request);
+  if (authCheck) return authCheck;
+
   try {
     const searchParams = request.nextUrl.searchParams;
     const daysParam = searchParams.get('days');
@@ -86,7 +90,10 @@ export async function POST(request: NextRequest): Promise<NextResponse<BackfillR
  * GET /api/meta/backfill
  * Returns information about the backfill endpoint
  */
-export async function GET(): Promise<NextResponse> {
+export async function GET(req: NextRequest): Promise<NextResponse> {
+  const authCheck = await requireAuth(req);
+  if (authCheck) return authCheck;
+
   return NextResponse.json(
     {
       endpoint: '/api/meta/backfill',

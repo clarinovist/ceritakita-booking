@@ -1,9 +1,13 @@
-import { NextResponse } from 'next/server';
+import { NextRequest, NextResponse } from 'next/server';
+import { requireAuth } from '@/lib/auth';
 import { updateServiceCategory, deleteServiceCategory } from '@/lib/repositories/cms';
 
 export const dynamic = 'force-dynamic';
 
-export async function PUT(request: Request, props: { params: Promise<{ id: string }> }) {
+export async function PUT(request: NextRequest, props: { params: Promise<{ id: string }> }) {
+    const authCheck = await requireAuth(request);
+    if (authCheck) return authCheck;
+
     const params = await props.params;
     try {
         const { id } = params;
@@ -19,7 +23,10 @@ export async function PUT(request: Request, props: { params: Promise<{ id: strin
     }
 }
 
-export async function DELETE(_request: Request, props: { params: Promise<{ id: string }> }) {
+export async function DELETE(request: NextRequest, props: { params: Promise<{ id: string }> }) {
+    const authCheck = await requireAuth(request);
+    if (authCheck) return authCheck;
+
     const params = await props.params;
     try {
         const { id } = params;

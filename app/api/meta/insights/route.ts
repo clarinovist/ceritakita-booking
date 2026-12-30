@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { requireAuth } from '@/lib/auth';
 import { getInsights, DEFAULT_INSIGHT_FIELDS, requireMetaConfig } from '@/lib/meta/client';
 import { upsertInsightsBatch } from '@/lib/repositories/meta-ads';
 import { logger } from '@/lib/logger';
@@ -26,7 +27,10 @@ export interface MetaInsightsResponse {
   meta?: any;
 }
 
-export async function GET(request: NextRequest): Promise<NextResponse<MetaInsightsResponse>> {
+export async function GET(request: NextRequest): Promise<NextResponse> {
+  const authCheck = await requireAuth(request);
+  if (authCheck) return authCheck;
+
   try {
     // Keep backward compat: still support ENV check, but use client
     try {

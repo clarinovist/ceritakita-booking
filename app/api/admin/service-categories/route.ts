@@ -1,9 +1,13 @@
-import { NextResponse } from 'next/server';
+import { NextRequest, NextResponse } from 'next/server';
+import { requireAuth } from '@/lib/auth';
 import { getAllServiceCategories, createServiceCategory } from '@/lib/repositories/cms';
 
 export const dynamic = 'force-dynamic';
 
-export async function GET() {
+export async function GET(req: NextRequest) {
+    const authCheck = await requireAuth(req);
+    if (authCheck) return authCheck;
+
     try {
         const categories = getAllServiceCategories();
         return NextResponse.json(categories);
@@ -13,7 +17,10 @@ export async function GET() {
     }
 }
 
-export async function POST(request: Request) {
+export async function POST(request: NextRequest) {
+    const authCheck = await requireAuth(request);
+    if (authCheck) return authCheck;
+
     try {
         const body = await request.json();
         const { name, slug, description, thumbnail_url, is_active } = body;

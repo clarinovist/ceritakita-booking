@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { requireAuth } from '@/lib/auth';
 import { updateCampaign, updateAdSet, updateAd, getMetaConfig } from '@/lib/meta/client';
 import { logAudit } from '@/lib/repositories/meta-ads';
 import { logger } from '@/lib/logger';
@@ -8,6 +9,9 @@ export const dynamic = 'force-dynamic';
 type ManageAction = 'pause' | 'resume' | 'archive' | 'update_budget' | 'update_status';
 
 export async function POST(request: NextRequest) {
+  const authCheck = await requireAuth(request);
+  if (authCheck) return authCheck;
+
   try {
     const body = await request.json();
     const { entity, id, action, value, performed_by } = body as {

@@ -13,6 +13,23 @@ const DAY_MS = 24 * 60 * 60 * 1000;
 const PNG_HEADER = [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a];
 const UNSUPPORTED_CONTENT = [...Buffer.from('0000 not an image')];
 
+// Admin-only endpoints: every one must reject a request without a session.
+const PROTECTED_ENDPOINTS = [
+  ...['homepage/content', 'testimonials', 'value-props', 'service-categories'].map((name) => ['GET', `/api/admin/${name}`]),
+  ['PUT', '/api/admin/homepage/content'],
+  ...['testimonials', 'value-props', 'service-categories'].flatMap((name) => [
+    ['POST', `/api/admin/${name}`],
+    ['PUT', `/api/admin/${name}/missing`],
+    ['DELETE', `/api/admin/${name}/missing`],
+  ]),
+  ...['ads', 'adsets', 'attribution', 'backfill', 'backfill-attribution', 'campaigns', 'health', 'history', 'insights'].map((name) => ['GET', `/api/meta/${name}`]),
+  ...['backfill', 'backfill-attribution', 'manage'].map((name) => ['POST', `/api/meta/${name}`]),
+  ['GET', '/api/test-b2'],
+  ['POST', '/api/test-b2'],
+  ['GET', '/api/debug/attribution'],
+];
+const ADMIN_READS = ['/api/admin/homepage/content', '/api/admin/testimonials', '/api/admin/value-props', '/api/admin/service-categories', '/api/meta/campaigns', '/api/meta/ads', '/api/meta/adsets', '/api/meta/attribution'];
+
 const baseUrl = new URL(process.argv[2] ?? 'http://127.0.0.1:3999');
 const { SMOKE_USERNAME: username, SMOKE_PASSWORD: password } = process.env;
 assert.ok(LOCAL_HOSTS.includes(baseUrl.hostname), 'smoke test only runs against a local instance');
@@ -116,6 +133,14 @@ async function main() {
     await expectStatus('/api/bookings', 401);
     await expectStatus('/api/uploads/2026-01/missing.jpg', 401);
   });
+  await check('admin endpoints reject anonymous requests', async () => {
+    const open = [];
+    for (const [method, path] of PROTECTED_ENDPOINTS) {
+      const response = method === 'GET' ? await request(path) : await sendJson(path, method, {});
+      if (response.status !== 401) open.push(`${method} ${path} -> ${response.status}`);
+    }
+    assert.deepEqual(open, []);
+  });
   await check('login', async () => {
     const { csrfToken } = await (await expectStatus('/api/auth/csrf', 200)).json();
     await request('/api/auth/callback/credentials', {
@@ -130,6 +155,16 @@ async function main() {
   await check('admin pages', async () => {
     await expectStatus('/admin', 200);
     await expectStatus('/admin/invoices/missing', 200);
+  });
+  await check('admin endpoints accept a session', async () => {
+    for (const path of ADMIN_READS) await expectStatus(path, 200);
+    const created = await sendJson('/api/admin/testimonials', 'POST', { quote: 'Smoke', author_name: 'Smoke Test', author_title: '', is_active: 0 });
+    assert.equal(created.status, 200);
+    const testimonials = await (await expectStatus('/api/admin/testimonials', 200)).json();
+    const testimonial = testimonials.find(({ author_name: author }) => author === 'Smoke Test');
+    assert.ok(testimonial, 'created testimonial is not listed');
+    assert.equal((await sendJson(`/api/admin/testimonials/${testimonial.id}`, 'DELETE', {})).status, 200);
+    assert.equal((await sendJson('/api/meta/manage', 'POST', {})).status, 400);
   });
   await check('dynamic route params', async () => {
     await expectStatus('/api/bookings', 200);

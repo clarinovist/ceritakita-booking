@@ -1,4 +1,5 @@
-import { NextResponse } from 'next/server';
+import { NextRequest, NextResponse } from 'next/server';
+import { requireAuth } from '@/lib/auth';
 import { getDb } from '@/lib/db';
 
 export const dynamic = 'force-dynamic';
@@ -8,7 +9,10 @@ function normalizePhone(p: string) {
   return digits.slice(-11);
 }
 
-export async function GET() {
+export async function GET(req: NextRequest) {
+  const authCheck = await requireAuth(req);
+  if (authCheck) return authCheck;
+
   try {
     const db = getDb();
 

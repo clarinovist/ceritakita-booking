@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { requireAuth } from '@/lib/auth';
 import { getInsightsRange } from '@/lib/repositories/meta-ads';
 import { logger, createErrorResponse } from '@/lib/logger';
 
@@ -24,7 +25,10 @@ export interface AdsHistoryResponse {
  * GET /api/meta/history - refactored to read from meta_insights_daily (new)
  * Legacy ads_performance_log kept for backward compat but this endpoint now uses new table
  */
-export async function GET(request: NextRequest): Promise<NextResponse<AdsHistoryResponse>> {
+export async function GET(request: NextRequest): Promise<NextResponse> {
+  const authCheck = await requireAuth(request);
+  if (authCheck) return authCheck;
+
   try {
     const searchParams = request.nextUrl.searchParams;
     const limit = parseInt(searchParams.get('limit') || '30');

@@ -1,5 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any, @typescript-eslint/no-unused-vars */
 import { NextRequest, NextResponse } from 'next/server';
+import { requireAuth } from '@/lib/auth';
 import { getS3Client } from '@/lib/b2-s3-client';
 import { ListObjectsV2Command } from '@aws-sdk/client-s3';
 
@@ -8,7 +9,10 @@ import { ListObjectsV2Command } from '@aws-sdk/client-s3';
  * Test Backblaze B2 connection and bucket accessibility
  * Requires authentication
  */
-export async function GET(_request: NextRequest) {
+export async function GET(request: NextRequest) {
+  const authCheck = await requireAuth(request);
+  if (authCheck) return authCheck;
+
   try {
     // Check environment variables first
     const envVars = {
@@ -111,7 +115,10 @@ export async function GET(_request: NextRequest) {
  * POST /api/test-b2
  * Test upload functionality
  */
-export async function POST(_request: NextRequest) {
+export async function POST(request: NextRequest) {
+  const authCheck = await requireAuth(request);
+  if (authCheck) return authCheck;
+
   try {
     const { uploadToB2 } = await import('@/lib/b2-s3-client');
 

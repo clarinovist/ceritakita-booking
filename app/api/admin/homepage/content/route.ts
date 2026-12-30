@@ -1,10 +1,14 @@
-import { NextResponse } from 'next/server';
+import { NextRequest, NextResponse } from 'next/server';
+import { requireAuth } from '@/lib/auth';
 import { HomepageContent } from '@/types/homepage';
 import { getAllHomepageContent, updateHomepageContentBatch } from '@/lib/repositories/homepage';
 
 export const dynamic = 'force-dynamic';
 
-export async function GET() {
+export async function GET(req: NextRequest) {
+    const authCheck = await requireAuth(req);
+    if (authCheck) return authCheck;
+
     try {
         const content = getAllHomepageContent();
         return NextResponse.json(content);
@@ -14,7 +18,10 @@ export async function GET() {
     }
 }
 
-export async function PUT(request: Request) {
+export async function PUT(request: NextRequest) {
+    const authCheck = await requireAuth(request);
+    if (authCheck) return authCheck;
+
     try {
         const body = await request.json();
         const updates: HomepageContent[] = body;

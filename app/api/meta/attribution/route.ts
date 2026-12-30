@@ -1,10 +1,14 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { requireAuth } from '@/lib/auth';
 import { getAttributionFunnel } from '@/lib/repositories/meta-ads';
 import { logger } from '@/lib/logger';
 
 export const dynamic = 'force-dynamic';
 
 export async function GET(request: NextRequest) {
+  const authCheck = await requireAuth(request);
+  if (authCheck) return authCheck;
+
   try {
     const sp = request.nextUrl.searchParams;
     const start = sp.get('start') || sp.get('since') || undefined;
