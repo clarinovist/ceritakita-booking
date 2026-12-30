@@ -6,9 +6,9 @@ import { createBasicBookingFromLead, getRawBookingRowById } from '@/lib/reposito
 import { randomUUID } from 'crypto';
 
 interface Context {
-  params: {
+  params: Promise<{
     id: string;
-  };
+  }>;
 }
 
 /**

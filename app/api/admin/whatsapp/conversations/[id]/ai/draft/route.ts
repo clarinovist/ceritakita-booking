@@ -13,16 +13,17 @@ import { generateAndEvaluateDraft, getAIRuntimeConfig, isAIEnabled, isAIDraftEna
 export const dynamic = 'force-dynamic';
 
 interface Context {
-  params: {
+  params: Promise<{
     id: string;
-  };
+  }>;
 }
 
 /**
  * POST /api/admin/whatsapp/conversations/[id]/ai/draft
  * Generates an AI-assisted draft reply
  */
-export async function POST(request: NextRequest, { params }: Context) {
+export async function POST(request: NextRequest, props: Context) {
+  const params = await props.params;
   try {
     const session = await getServerSession(authOptions);
     if (!session || !session.user) {

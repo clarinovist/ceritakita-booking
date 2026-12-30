@@ -13,10 +13,8 @@ import { logger, createErrorResponse } from '@/lib/logger';
  * Supports both local filesystem and B2-stored files.
  * For B2 files, redirects to the B2 URL.
  */
-export async function GET(
-  req: NextRequest,
-  { params }: { params: { path: string[] } }
-) {
+export async function GET(req: NextRequest, props: { params: Promise<{ path: string[] }> }) {
+  const params = await props.params;
   // Require authentication
   const authCheck = await requireAuth(req);
   if (authCheck) return authCheck;

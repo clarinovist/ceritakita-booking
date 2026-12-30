@@ -20,7 +20,7 @@ initializeAdmin();
 // Wrap the handler with rate limiting
 const originalHandler = NextAuth(authOptions);
 
-export async function GET(req: NextRequest, context: { params: { nextauth: string[] } }) {
+export async function GET(req: NextRequest, context: { params: Promise<{ nextauth: string[] }> }) {
   // Apply rate limiting to auth endpoints
   const rateLimitResult = rateLimiters.authlogin(req);
   if (rateLimitResult) {
@@ -33,7 +33,7 @@ export async function GET(req: NextRequest, context: { params: { nextauth: strin
   return originalHandler(req, context);
 }
 
-export async function POST(req: NextRequest, context: { params: { nextauth: string[] } }) {
+export async function POST(req: NextRequest, context: { params: Promise<{ nextauth: string[] }> }) {
   // Apply rate limiting to auth endpoints
   const rateLimitResult = rateLimiters.authlogin(req);
   if (rateLimitResult) {

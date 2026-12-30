@@ -41,10 +41,7 @@ const nextConfig = {
   },
 
   // Exclude better-sqlite3 from client-side bundle
-  experimental: {
-    instrumentationHook: true,
-    serverComponentsExternalPackages: ['better-sqlite3'],
-  },
+  serverExternalPackages: ['better-sqlite3'],
 
   // Webpack config to handle native modules
   webpack: (config, { isServer }) => {

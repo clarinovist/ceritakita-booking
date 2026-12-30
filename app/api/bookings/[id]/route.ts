@@ -8,10 +8,8 @@ import { logger, createErrorResponse } from '@/lib/logger';
  * GET /api/bookings/[id]
  * Fetch a single booking by ID (RESTful endpoint)
  */
-export async function GET(
-    req: NextRequest,
-    { params }: { params: { id: string } }
-) {
+export async function GET(req: NextRequest, props: { params: Promise<{ id: string }> }) {
+    const params = await props.params;
     const requestId = crypto.randomUUID();
 
     try {

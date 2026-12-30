@@ -7,16 +7,17 @@ import { AppError, createErrorResponse, logger } from '@/lib/logger';
 export const dynamic = 'force-dynamic';
 
 interface Context {
-  params: {
+  params: Promise<{
     id: string;
-  };
+  }>;
 }
 
 /**
  * POST /api/admin/whatsapp/conversations/[id]/follow-up/mark-sent
  * Record that a follow-up has been performed (increment count, update last_fu_at, clear next_fu_at)
  */
-export async function POST(request: NextRequest, { params }: Context) {
+export async function POST(request: NextRequest, props: Context) {
+  const params = await props.params;
   try {
     const session = await getServerSession(authOptions);
     if (!session || !session.user) {

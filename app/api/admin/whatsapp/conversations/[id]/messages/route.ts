@@ -17,9 +17,9 @@ import { AppError, createErrorResponse } from '@/lib/logger';
 export const dynamic = 'force-dynamic';
 
 interface Context {
-  params: {
+  params: Promise<{
     id: string;
-  };
+  }>;
 }
 
 /**
@@ -27,7 +27,8 @@ interface Context {
  * Retrieve message history + 24h session window meta
  * Query: ?sync_status=1 to pull latest delivery status from Watzap
  */
-export async function GET(request: NextRequest, { params }: Context) {
+export async function GET(request: NextRequest, props: Context) {
+  const params = await props.params;
   try {
     const session = await getServerSession(authOptions);
     if (!session || !session.user) {
@@ -74,7 +75,8 @@ export async function GET(request: NextRequest, { params }: Context) {
  * POST /api/admin/whatsapp/conversations/[id]/messages
  * Queue and dispatch a manual outgoing reply (session text or template)
  */
-export async function POST(request: NextRequest, { params }: Context) {
+export async function POST(request: NextRequest, props: Context) {
+  const params = await props.params;
   try {
     const session = await getServerSession(authOptions);
     if (!session || !session.user) {

@@ -13,16 +13,17 @@ import { getAICompletion, getAIRuntimeConfig, isAIEnabled, isAIInsightEnabled } 
 export const dynamic = 'force-dynamic';
 
 interface Context {
-  params: {
+  params: Promise<{
     id: string;
-  };
+  }>;
 }
 
 /**
  * GET /api/admin/whatsapp/conversations/[id]/ai/insight
  * Loads the latest conversation insight from the database (fast)
  */
-export async function GET(_request: NextRequest, { params }: Context) {
+export async function GET(_request: NextRequest, props: Context) {
+  const params = await props.params;
   try {
     const session = await getServerSession(authOptions);
     if (!session || !session.user) {
@@ -63,7 +64,8 @@ export async function GET(_request: NextRequest, { params }: Context) {
  * POST /api/admin/whatsapp/conversations/[id]/ai/insight
  * Generates or refreshes insights for a conversation via AI Brain
  */
-export async function POST(_request: NextRequest, { params }: Context) {
+export async function POST(_request: NextRequest, props: Context) {
+  const params = await props.params;
   try {
     const session = await getServerSession(authOptions);
     if (!session || !session.user) {

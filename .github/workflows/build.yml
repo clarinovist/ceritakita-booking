@@ -77,6 +77,20 @@ jobs:
       - name: Smoke test image optimizer
         run: docker run --rm -i --entrypoint node "${{ env.REGISTRY }}/${{ env.REPO }}:latest" - < scripts/smoke-image-optimizer.cjs
 
+      - name: Smoke test application
+        run: |
+          export SMOKE_USERNAME=smoke SMOKE_PASSWORD="$(openssl rand -hex 16)"
+          mkdir -p "$RUNNER_TEMP/smoke-data"
+          cp data/services.json "$RUNNER_TEMP/smoke-data/"
+          chmod -R 777 "$RUNNER_TEMP/smoke-data"
+          docker run -d --name smoke-app -p 127.0.0.1:3999:3000 \
+            -v "$RUNNER_TEMP/smoke-data:/app/data" \
+            -e ADMIN_USERNAME="$SMOKE_USERNAME" -e ADMIN_PASSWORD="$SMOKE_PASSWORD" \
+            -e NEXTAUTH_SECRET="$(openssl rand -hex 32)" -e NEXTAUTH_URL=http://127.0.0.1:3999 \
+            "${{ env.REGISTRY }}/${{ env.REPO }}:latest"
+          node scripts/smoke-app.mjs http://127.0.0.1:3999 || { docker logs --tail 100 smoke-app; exit 1; }
+          docker rm -f smoke-app
+
   deploy:
     needs: build-and-push
     runs-on: ubuntu-latest

@@ -1,13 +1,14 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useState, use } from 'react';
 import { useSession } from 'next-auth/react';
 import { redirect } from 'next/navigation';
 import { Booking } from '@/lib/types';
 import { SystemSettings } from '@/lib/types/settings';
 import { InvoiceTemplate } from '@/components/admin/invoices/InvoiceTemplate';
 
-export default function InvoicePage({ params }: { params: { id: string } }) {
+export default function InvoicePage(props: { params: Promise<{ id: string }> }) {
+    const params = use(props.params);
     const { data: session, status } = useSession();
     const [booking, setBooking] = useState<Booking | null>(null);
     const [settings, setSettings] = useState<SystemSettings | null>(null);

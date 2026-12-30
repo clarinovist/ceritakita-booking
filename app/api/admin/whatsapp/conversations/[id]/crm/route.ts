@@ -7,16 +7,17 @@ import { AppError, createErrorResponse, logger } from '@/lib/logger';
 export const dynamic = 'force-dynamic';
 
 interface Context {
-  params: {
+  params: Promise<{
     id: string;
-  };
+  }>;
 }
 
 /**
  * PATCH /api/admin/whatsapp/conversations/[id]/crm
  * Update CRM metadata for a WhatsApp conversation (set by admin)
  */
-export async function PATCH(request: NextRequest, { params }: Context) {
+export async function PATCH(request: NextRequest, props: Context) {
+  const params = await props.params;
   try {
     const session = await getServerSession(authOptions);
     if (!session || !session.user) {

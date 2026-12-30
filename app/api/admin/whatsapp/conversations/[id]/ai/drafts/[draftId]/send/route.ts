@@ -14,17 +14,18 @@ import {
 export const dynamic = 'force-dynamic';
 
 interface Context {
-  params: {
+  params: Promise<{
     id: string;
     draftId: string;
-  };
+  }>;
 }
 
 /**
  * POST /api/admin/whatsapp/conversations/[id]/ai/drafts/[draftId]/send
  * Approves, modifies, and sends an AI draft reply
  */
-export async function POST(request: NextRequest, { params }: Context) {
+export async function POST(request: NextRequest, props: Context) {
+  const params = await props.params;
   try {
     const session = await getServerSession(authOptions);
     if (!session || !session.user) {

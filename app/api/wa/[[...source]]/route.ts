@@ -38,10 +38,8 @@ const waRateLimiter = createRateLimiter({ windowMs: 5 * 60 * 1000, maxHits: 3 })
  * Full attribution capture: fbclid, fbc, fbp, campaign_id, adset_id, ad_id, utm_*
  * Saves to wa_clicks with matched ids when possible
  */
-export async function GET(
-  request: NextRequest,
-  { params }: { params: { source: string[] } }
-): Promise<NextResponse> {
+export async function GET(request: NextRequest, props: { params: Promise<{ source?: string[] }> }): Promise<NextResponse> {
+  const params = await props.params;
   try {
     const source = params.source?.[0] ?? 'unknown';
     const config = (AD_CONFIG[source] ?? FALLBACK_CONFIG) as typeof FALLBACK_CONFIG;
