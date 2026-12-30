@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { FILE_CONSTRAINTS } from '@/lib/constants';
+import { detectImageMimeType } from '@/lib/image-signature';
 
 export const analyticsTrackSchema = z.object({
   path: z.string().trim().min(1, 'Path is required').max(500, 'Path is too long'),
@@ -59,4 +60,17 @@ export function validateImageUpload(file: File | null, fieldName = 'File') {
   }
 
   return { success: true as const };
+}
+
+export function validateImageContent(content: Buffer, fieldName = 'File') {
+  const mimeType = detectImageMimeType(content);
+  if (!mimeType) {
+    return {
+      success: false as const,
+      error: `${fieldName} content is not a supported image. Use JPG, PNG, GIF, or WEBP`,
+      code: 'INVALID_FILE_TYPE'
+    };
+  }
+
+  return { success: true as const, mimeType };
 }

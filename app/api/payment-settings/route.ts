@@ -4,7 +4,7 @@ import { uploadToB2 } from '@/lib/b2-s3-client';
 import { sanitizeFileName } from '@/lib/upload-filename';
 import { randomUUID } from 'crypto';
 import { AppError, logger, createErrorResponse, createValidationError } from '@/lib/logger';
-import { paymentSettingsSchema, validateImageUpload } from '@/lib/validation/api-routes';
+import { paymentSettingsSchema, validateImageContent, validateImageUpload } from '@/lib/validation/api-routes';
 import {
   getActivePaymentMethod,
   getFirstActivePaymentMethodId,
@@ -73,8 +73,13 @@ export async function POST(req: NextRequest) {
 
       const bytes = await qrisFile.arrayBuffer();
       const buffer = Buffer.from(bytes);
+      const content = validateImageContent(buffer, 'QRIS file');
+      if (!content.success) {
+        throw new AppError(content.error, 400, content.code);
+      }
+
       const key = `payment/qris/${randomUUID()}-${sanitizeFileName(qrisFile.name)}`;
-      qrisImageUrl = await uploadToB2(buffer, key, qrisFile.type);
+      qrisImageUrl = await uploadToB2(buffer, key, content.mimeType);
     }
 
     const { bank_name, account_name, account_number } = validationResult.data;

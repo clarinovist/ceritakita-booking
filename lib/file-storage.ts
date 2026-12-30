@@ -3,6 +3,7 @@ import path from 'path';
 import { logger } from './logger';
 import { withLock } from './file-lock';
 import { uploadToB2 } from './b2-s3-client';
+import { detectImageMimeType } from './image-signature';
 
 const UPLOADS_DIR = path.join(process.cwd(), 'uploads', 'payment-proofs');
 const MAX_FILE_SIZE = 5 * 1024 * 1024; // 5MB
@@ -140,11 +141,19 @@ export async function saveUploadedFile(
   bookingId: string,
   paymentIndex: number,
   originalName: string,
-  mimeType: string
+  declaredMimeType: string
 ): Promise<UploadedFile> {
   const lockResource = `upload:${bookingId}:${paymentIndex}`;
 
   try {
+    const mimeType = detectImageMimeType(fileBuffer);
+    if (!mimeType) {
+      throw new FileStorageError(
+        `File content is not a supported image (declared as '${declaredMimeType}')`,
+        'INVALID_FILE'
+      );
+    }
+
     const result = await withLock(
       lockResource,
       async () => {

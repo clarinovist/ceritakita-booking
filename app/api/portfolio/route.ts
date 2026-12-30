@@ -15,6 +15,7 @@ import {
   portfolioQuerySchema,
   portfolioDeleteSchema,
   portfolioPatchSchema,
+  validateImageContent,
   validateImageUpload,
 } from '@/lib/validation/api-routes';
 
@@ -71,8 +72,13 @@ export async function POST(req: NextRequest) {
     serviceId = validationResult.data.serviceId;
     const bytes = await file!.arrayBuffer();
     const buffer = Buffer.from(bytes);
+    const content = validateImageContent(buffer);
+    if (!content.success) {
+      throw new AppError(content.error, 400, content.code);
+    }
+
     const key = `portfolio/${serviceId}/${randomUUID()}-${sanitizeFileName(file!.name)}`;
-    const imageUrl = await uploadToB2(buffer, key, file!.type);
+    const imageUrl = await uploadToB2(buffer, key, content.mimeType);
 
     const newId = randomUUID();
     addPortfolioImageWithAutoOrder(newId, serviceId, imageUrl);

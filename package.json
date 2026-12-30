@@ -41,7 +41,7 @@
     "recharts": "^3.6.0",
     "resend": "^6.9.3",
     "server-only": "^0.0.1",
-    "sharp": "^0.33.5",
+    "sharp": "^0.35.6",
     "swr": "^2.3.8",
     "tailwind-merge": "^3.4.0",
     "xlsx": "^0.18.5",

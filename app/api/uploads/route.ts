@@ -6,6 +6,7 @@ import { logger, createErrorResponse, AppError } from '@/lib/logger';
 import { FILE_CONSTRAINTS } from '@/lib/constants';
 import { rateLimiters } from '@/lib/rate-limit';
 import { sanitizeFileName, sanitizePathSegment } from '@/lib/upload-filename';
+import { validateImageContent } from '@/lib/validation/api-routes';
 
 /**
  * POST /api/uploads
@@ -39,11 +40,16 @@ export async function POST(req: NextRequest) {
 
     const bytes = await file.arrayBuffer();
     const buffer = Buffer.from(bytes);
+    const content = validateImageContent(buffer);
+    if (!content.success) {
+      throw new AppError(content.error, 400, content.code);
+    }
+
     const safeFileName = sanitizeFileName(file.name);
     const key = `${folder}/${randomUUID()}-${safeFileName}`;
 
     try {
-      const url = await uploadToB2(buffer, key, file.type);
+      const url = await uploadToB2(buffer, key, content.mimeType);
       return NextResponse.json({ url, key }, { status: 201 });
     } catch (b2Error) {
       logger.warn('B2 upload failed, falling back to local storage', { folder, key, message: (b2Error as Error).message });

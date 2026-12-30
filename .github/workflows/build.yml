@@ -73,6 +73,10 @@ jobs:
           cache-from: type=registry,ref=${{ env.REGISTRY }}/${{ env.REPO }}:buildcache
           cache-to: type=registry,ref=${{ env.REGISTRY }}/${{ env.REPO }}:buildcache,mode=max
 
+      # The deploy health check does not exercise image optimization.
+      - name: Smoke test image optimizer
+        run: docker run --rm -i --entrypoint node "${{ env.REGISTRY }}/${{ env.REPO }}:latest" - < scripts/smoke-image-optimizer.cjs
+
   deploy:
     needs: build-and-push
     runs-on: ubuntu-latest
